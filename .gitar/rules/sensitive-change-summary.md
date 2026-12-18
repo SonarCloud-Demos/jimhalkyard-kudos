@@ -1,31 +1,20 @@
 ---
-title: Sensitive change summary
-description: Provide impact summary and testing suggestions for changes to sensitive paths
+title: Sensitive change owners and tests
+description: Name the owners and the test commands for changes to sensitive paths
 type: automation
-when: Changes affect src/routes/, src/middleware/, src/services/auth.service.ts, src/db/, or any path containing auth/, secrets/ or payments/ (authorisation, schema, secrets handling)
-actions: Post one advisory comment summarising impact, suggested tests and reviewers
+when: Changes affect files under [[SENSITIVE_PATHS]] (authorisation, payments, schema, secrets handling)
+actions: Post one advisory comment naming the owners from CODEOWNERS and the repository's commands for testing the affected area
 ---
 
-# Sensitive change summary
+# Sensitive change owners and tests
 
-When a pull request modifies files under sensitive paths such as `routes/`, `middleware`, `auth`, `secrets/`, `payments/`, or `src/db/` (authorisation logic, payment processing, database schema, secrets handling, cryptography), provide an advisory summary to help reviewers assess impact.
-
-## Sensitive paths typically include
-
-- Authentication and authorisation modules
-- Payment and billing logic
-- Database schema migrations
-- Secrets handling and credential management
-- Cryptographic operations
-- Public API contracts
+Gitar's risk triage already rates authorisation, payment, schema and secrets changes as High and explains why, and the review summary describes what changed. This rule adds what Gitar cannot infer on its own: who owns the code and how to test it.
 
 ## Response
 
 Post one advisory comment that:
 
-- Summarises the change's impact on the sensitive area
-- Lists specific behaviour changes (new endpoints, permission checks, schema changes, payment flows)
-- Suggests tests to verify the change (unit tests for logic, integration tests for flows, manual testing for user-facing changes)
-- Suggests reviewers with expertise in the affected area (security engineer, database expert, payments specialist)
+- Names the owners of each changed sensitive path, taken from `CODEOWNERS`. If no entry matches, say so rather than suggesting a generic role.
+- Gives the repository's own commands for testing the affected area, taken from `[[TEST_COMMANDS_SOURCE]]` (for example a Makefile, `package.json` scripts or `CONTRIBUTING.md`).
 
-This is an advisory comment only. It does not block approval or merge.
+Do not repeat the risk level, the change summary or review findings. This comment does not block approval or merge.
