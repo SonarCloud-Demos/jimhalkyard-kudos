@@ -4,7 +4,7 @@ Gitar already reviews for missing error handling on external calls and for resou
 
 ## Scope
 
-Code under `[[SOURCE_PATHS]]` that handles errors, retries operations or holds connections, files, locks or streams.
+Code under `src/` that handles errors, retries operations or holds connections, files, locks or streams.
 
 ## Also flag
 

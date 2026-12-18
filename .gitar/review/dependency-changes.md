@@ -10,7 +10,7 @@ Dependency manifests and lockfiles: package.json, requirements.txt, go.mod, Carg
 
 - A new production dependency with a version range that allows minor or major upgrades (such as `^1.0.0`, `>=2.0` or `*`).
 - A manifest change with no matching lockfile change, or a lockfile change with no manifest change.
-- A new dependency whose licence is on this list: `[[DISALLOWED_LICENCES]]`.
+- A new dependency whose licence is on this list: `AGPL-3.0, SSPL-1.0, EUPL-1.1, CC-BY-NC-*, CC-BY-ND-*`.
 - A new dependency that is marked deprecated or archived by its registry.
 
 Development-only dependencies may use ranges.

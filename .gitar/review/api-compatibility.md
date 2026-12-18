@@ -4,10 +4,11 @@ Gitar already treats a broken public API contract as critical, traces callers of
 
 ## Scope
 
-API contracts published by this repository: `[[API_CONTRACT_PATHS]]` (for example OpenAPI files, protobuf definitions, GraphQL schemas or public handlers).
+API contracts published by this repository: `src/routes/*.routes.ts, src/models/types.ts` (Hono route handlers and Zod validation schemas).
 
 ## Repository facts
 
-- Public, externally consumed contracts: `[[PUBLIC_APIS]]`. Any removed field, changed type, changed status code or changed error code here is a breaking change.
-- Internal or beta contracts that may change without notice: `[[INTERNAL_OR_BETA_APIS]]`.
-- Our deprecation policy: `[[DEPRECATION_POLICY]]`.
+- Public, externally consumed contracts: none — all APIs are internal to this application.
+  <!-- This app has no external consumers; the bundled frontend under public/ is the only client. -->
+- Internal or beta contracts that may change without notice: all routes under `/api/` (auth, kudos, feedback, admin).
+- Our deprecation policy: none — internal application with no external consumers requiring deprecation notices.
