@@ -4,12 +4,12 @@ Gitar already discovers related repositories under the same owner on every Enter
 
 ## Repositories that depend on this one
 
-`[[ORG]]/[[FRONTEND_REPO]]` and `[[ORG]]/[[MOBILE_REPO]]` call the APIs this repository publishes. `[[ORG]]/[[CLIENT_SDK_REPO]]` wraps this service's endpoints. Request and response fields must stay compatible with them.
+<!-- Not applicable — this is a self-contained app under SonarCloud-Demos with no separate frontend, mobile or SDK consumers. The UI is served from public/ within this repository. -->
 
 ## Data consumers
 
-`[[ORG]]/[[DATA_JOBS_REPO]]` reads the database tables this repository owns. `[[ORG]]/[[ANALYTICS_REPO]]` consumes events this service publishes. Column names and event schemas must stay compatible with them.
+<!-- Not applicable — this app uses a local SQLite file (kudos.db). No external jobs or analytics pipelines read its data. -->
 
 ## Repositories to exclude
 
-Ignore `[[ORG]]/[[ARCHIVED_REPO]]` (archived).
+<!-- Not applicable — no archived sibling repositories to exclude under SonarCloud-Demos. -->

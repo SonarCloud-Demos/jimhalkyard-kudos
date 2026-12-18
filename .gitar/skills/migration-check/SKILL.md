@@ -9,7 +9,8 @@ description: When a developer asks, produce a step-by-step safety plan for a dat
 
 Read code only. Do not modify files.
 
-1. List each DDL statement with its table, and whether the table is in `[[LARGE_TABLES]]`.
+1. List each DDL statement with its table, and whether the table is considered large.
+<!-- No tables are currently large enough to require special handling — this is a small internal app with SQLite. -->
 2. For each lock-heavy statement, give the online alternative the database supports (for example `CREATE INDEX CONCURRENTLY` in Postgres or `ALGORITHM=INPLACE` in MySQL) and whether a lock timeout is set.
 3. For each new NOT NULL, foreign key, unique or check constraint, give the backfill or validation query to run first.
 4. For each rename or removal, give the rollout order that keeps old and new code working: additive migration, deploy, backfill, then cleanup migration.

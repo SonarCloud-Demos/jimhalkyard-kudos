@@ -4,7 +4,7 @@ Gitar already reviews for race conditions, check-then-act bugs and unsynchronise
 
 ## Scope
 
-Code under `[[SOURCE_PATHS]]` that uses threads, goroutines, async tasks, locks or shared mutable state.
+Code under `src/` that uses threads, goroutines, async tasks, locks or shared mutable state.
 
 ## Also flag
 
@@ -13,4 +13,4 @@ Code under `[[SOURCE_PATHS]]` that uses threads, goroutines, async tasks, locks 
 
 ## Repository facts
 
-- Concurrency model: `[[CONCURRENCY_MODEL]]` (for example single-threaded event loop, worker pool, actor system).
+- Concurrency model: single-threaded event loop (Bun/Hono HTTP server). SQLite is accessed synchronously via bun:sqlite. No worker threads or background jobs.

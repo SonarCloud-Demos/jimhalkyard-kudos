@@ -4,7 +4,7 @@ Gitar already catches invented APIs as bugs, compares the code with the PR descr
 
 ## Scope
 
-All code changes under `[[SOURCE_PATHS]]`.
+All code changes under `src/`.
 
 ## Also flag
 
