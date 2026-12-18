@@ -2,7 +2,7 @@
 title: Tests attached to behaviour changes
 description: Behaviour changes in source paths must include corresponding test changes
 type: check
-when: A pull request changes behaviour in files under [[SOURCE_PATHS]]
+when: A pull request changes behaviour in application source files under `src/` or client-side JavaScript under `public/js/`
 actions: Mark the check not met and list each behaviour change that has no new or updated test
 ---
 
