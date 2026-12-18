@@ -4,8 +4,7 @@ import {
   createFeedback,
   getFeedbackVisibleToUser,
   getFeedbackById,
-  getFeedbackByDepartment,
-} from '../services/feedback.service';
+  getFeedbackByDepartment } from '../services/feedback.service';
 import { deleteImage, getStoredImage, saveOptionalImage } from '../services/image.service';
 import { limitUploadSize } from '../middleware/upload';
 import { createFeedbackSchema } from '../models/types';
@@ -16,7 +15,7 @@ const feedback = new Hono();
 
 feedback.use('*', authenticate);
 
-feedback.post('/', limitUploadSize, async (c) => {
+feedback.post('/', limitUploadSize, async c => {
   const user = c.get('user');
   const { fields, image } = await parseSubmissionBody(c);
 
@@ -46,8 +45,7 @@ feedback.post('/', limitUploadSize, async (c) => {
 
     return c.json({
       success: true,
-      feedback: feedbackPost,
-    });
+      feedback: feedbackPost });
   } catch (error) {
     if (imagePath) {
       await deleteImage(imagePath);
@@ -56,13 +54,13 @@ feedback.post('/', limitUploadSize, async (c) => {
   }
 });
 
-feedback.get('/', (c) => {
+feedback.get('/', c => {
   const user = c.get('user');
   const feedbackPosts = getFeedbackVisibleToUser(user);
   return c.json({ feedback: feedbackPosts });
 });
 
-feedback.get('/:id', (c) => {
+feedback.get('/:id', c => {
   const user = c.get('user');
   const id = Number.parseInt(c.req.param('id'), 10);
 
@@ -74,7 +72,7 @@ feedback.get('/:id', (c) => {
   return c.json({ feedback: feedbackPost });
 });
 
-feedback.get('/:id/image', async (c) => {
+feedback.get('/:id/image', async c => {
   const user = c.get('user');
   const id = Number.parseInt(c.req.param('id'), 10);
 
@@ -95,12 +93,10 @@ feedback.get('/:id/image', async (c) => {
     headers: {
       'Content-Type': contentType,
       'X-Content-Type-Options': 'nosniff',
-      'Cache-Control': 'private, no-cache',
-    },
-  });
+      'Cache-Control': 'private, no-cache' } });
 });
 
-feedback.get('/department/:department', (c) => {
+feedback.get('/department/:department', c => {
   const user = c.get('user');
   const department = c.req.param('department');
 

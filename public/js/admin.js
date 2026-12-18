@@ -98,7 +98,8 @@ async function toggleUserStatus(userId, isActive) {
       alert(data.error || `Failed to ${action} user`);
     }
   } catch (error) {
-    alert('Network error. Please try again.');
+    console.error(`Failed to ${action} user:`, error);
+    alert(error.message || 'Network error. Please try again.');
   }
 }
 

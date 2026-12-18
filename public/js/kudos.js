@@ -133,7 +133,8 @@ document.getElementById('kudos-form').addEventListener('submit', async (e) => {
       showError('modal-error', data.error || 'Failed to submit kudos');
     }
   } catch (error) {
-    showError('modal-error', 'Network error. Please try again.');
+    console.error('Failed to submit kudos:', error);
+    showError('modal-error', error.message || 'Network error. Please try again.');
   }
 });
 
