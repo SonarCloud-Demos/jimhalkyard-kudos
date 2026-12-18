@@ -1,44 +1,13 @@
 # Authorisation and input validation
 
+Gitar already reviews for injection, missing authorisation and trusting client-supplied values. This file only records facts about this repository that Gitar cannot infer.
+
 ## Scope
 
-This guidance applies to HTTP endpoints, API handlers, database query construction, file system operations, command execution, and any code path that processes untrusted input or enforces access control.
+HTTP endpoints, API handlers and code that reads untrusted input in `src/routes/`, `src/middleware/`, `src/utils/submission.ts` and `src/models/types.ts`. Include the authorization logic in `src/services/auth.service.ts` and `src/services/feedback.service.ts` when assessing those handlers.
 
-## What to flag
+## Repository facts
 
-Flag these security defects and cite the concrete consequence:
-
-- **Missing authorisation checks**: new or changed endpoints that do not verify the caller's identity or permissions before accessing or modifying resources. Consequence: unauthorised access to sensitive data or operations.
-
-- **Missing ownership checks**: operations on user-owned resources (documents, accounts, billing data) that do not verify the authenticated user owns or has permission to access the specific resource. Consequence: horizontal privilege escalation, users can access or modify other users' data.
-
-- **Trusting client-supplied values**: code that accepts and uses client-controlled identifiers (user IDs, account IDs, prices, roles, permissions) without server-side validation or lookup. Consequence: privilege escalation, price manipulation or unauthorised actions.
-
-- **Injection vulnerabilities**: untrusted input used in SQL queries, shell commands, file paths, templates or other contexts where it can alter program behaviour. Consequence: SQL injection, command injection, path traversal or remote code execution.
-
-## Evidence required
-
-Before flagging:
-
-- Verify authorisation is not enforced by middleware, decorators, framework configuration or a centralised policy engine.
-- Check whether the endpoint or operation is documented or marked as public (no authentication required).
-- Confirm the input reaches a dangerous sink (database, shell, file system) without sanitisation, parameterisation or escaping.
-- Check whether the language, framework or library provides automatic protection (such as parameterised queries, path sanitisation or Content Security Policy).
-
-## Exceptions
-
-Do not flag:
-
-- **Public endpoints**: endpoints explicitly documented as public or unauthenticated (health checks, login, public content).
-- **Read-only operations on public data**: operations that read data already intended for public access with no ownership or sensitivity concerns.
-- **Input validated upstream**: cases where validation, sanitisation or parameterisation is applied in a wrapper, middleware or database layer.
-- **Admin or internal tools**: endpoints restricted to internal networks or admin roles, where access control is enforced at the network or gateway layer.
-
-## What NOT to flag
-
-Do not comment on:
-
-- Code style, naming or structure of authorisation logic.
-- Generic security advice ("use HTTPS", "hash passwords") without citing specific missing checks in the diff.
-- Hypothetical attacks that require other vulnerabilities or unrealistic preconditions.
-- Security findings already reported by a static analyser or secrets scanner in CI.
+- Authentication is enforced by `authenticate` in `src/middleware/auth.ts`, applied to protected route groups. Admin routes additionally require `requireRole('HR_ADMIN')` in `src/routes/admin.routes.ts`. Feedback visibility is enforced by `canViewFeedback` in `src/services/auth.service.ts`, called from `src/services/feedback.service.ts`. A handler that bypasses the applicable check is a finding.
+- These endpoints are intentionally public and unauthenticated: `GET /` (the login page), `POST /api/auth/register`, `POST /api/auth/login` and `POST /api/auth/logout`. Other API routes and the dashboard pages require authentication.
+- Feedback access is checked by `canViewFeedback` in `src/services/auth.service.ts` through `src/services/feedback.service.ts`; private kudos images in `src/routes/kudos.routes.ts` are restricted to the author or recipient. Keep these visibility and participant checks on operations that expose those resources.

@@ -8,6 +8,8 @@ actions: Post one comment if a migration note, upgrade note or changelog entry i
 
 # API or migration note required
 
+Optional. Keep this rule only if the team requires a changelog or upgrade note for breaking changes. Gitar's review already reports a broken public API contract as critical, and risk triage rates migrations High, so this rule adds only the documentation requirement.
+
 When a pull request removes or renames a public API field, changes API semantics, or adds a destructive database migration (dropping tables, columns or indexes), a migration note, upgrade note or changelog entry should be included to communicate the change to consumers or operators.
 
 ## Changes that require documentation
